@@ -1,11 +1,21 @@
 import SwiftUI
 import AppKit
+import CoreServices
 import os.log
 
 private let logger = Logger(subsystem: "studio.aura.mac", category: "Application")
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var didFinishInitialLaunch = false
+    static var isExplicitQuitRequested: Bool = false
+
+    @MainActor static func quit() {
+        isExplicitQuitRequested = true
+        WallpaperCoordinator.shared.restore()
+        DesktopOverlayManager.shared.closeAll()
+        NotchOverlayManager.shared.closeAll()
+        NSApp.terminate(nil)
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Полностью запрещаем автоматическое завершение процесса системой macOS (TAL - Automatic Termination)
@@ -29,6 +39,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
     
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        if AppDelegate.isExplicitQuitRequested {
+            return .terminateNow
+        }
+
+        // Если выключение / перезагрузка / выход из системы macOS
+        if let event = NSAppleEventManager.shared().currentAppleEvent {
+            let reason = event.attributeDescriptor(forKeyword: AEKeyword(kAEQuitReason))?.typeCodeValue
+            if reason == kAEShutDown || reason == kAERestart || reason == kAEReallyLogOut {
+                AppDelegate.isExplicitQuitRequested = true
+                return .terminateNow
+            }
+        }
+
+        // Если главное окно открыто и видно пользователю, запрос на выход из Dock-меню легитимен
+        if WindowCloseHandler.shared.isWindowVisible {
+            AppDelegate.isExplicitQuitRequested = true
+            return .terminateNow
+        }
+
+        // В фоновом режиме (окно закрыто / свернуто в строку меню / режим скробблинга)
+        // блокируем попытки сторожевых таймеров macOS (LaunchServices quitsupport / TAL)
+        // принудительно выгрузить приложение из памяти при паузе музыки.
+        logger.warning("Ignoring background termination request from macOS watchdog/TAL; keeping Aura active in menu bar.")
+        return .terminateCancel
+    }
+
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         let rawBehavior = UserDefaults.standard.string(forKey: "aura.windowCloseBehavior") ?? WindowCloseBehavior.hideToMenuBar.rawValue
         let behavior = WindowCloseBehavior(rawValue: rawBehavior) ?? .hideToMenuBar
@@ -83,12 +120,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 .background(
                     WindowAccessor { window in
                         WindowCloseHandler.shared.setup(window: window)
-                        // Если режим скробблинга был сохранён, сразу скрываем окно при запуске
-                        if music.isScrobbleMode {
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                                WindowCloseHandler.shared.hideMainWindow()
-                            }
-                        }
                     }
                 )
                 .onAppear {
@@ -102,6 +133,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         .defaultSize(width: 1280, height: 860)
         .windowStyle(.hiddenTitleBar)
         .commands {
+            CommandGroup(replacing: .appTermination) {
+                Button(L10n.quitAura) {
+                    AppDelegate.quit()
+                }
+                .keyboardShortcut("q", modifiers: .command)
+            }
+            
             CommandGroup(replacing: .appInfo) {
                 Button(L10n.aboutAura) {
                     NSApplication.shared.orderFrontStandardAboutPanel(

@@ -95,7 +95,8 @@ final class NotchInteractiveHostingView<Content: View>: NSHostingView<Content> {
             return
         }
         
-        let needsNotch = music.playing && music.activePlayerName != nil && isNotchAllowed
+        let hasActiveTrack = music.activePlayerName != nil || !music.title.isEmpty
+        let needsNotch = isNotchAllowed && (music.playing || hasActiveTrack)
         if needsNotch {
             if window == nil {
                 reconfigureWindow()
@@ -108,7 +109,8 @@ final class NotchInteractiveHostingView<Content: View>: NSHostingView<Content> {
     func reconfigureWindow() {
         closeAll()
         guard let music = musicController else { return }
-        guard music.playing && music.activePlayerName != nil && isNotchAllowed else { return }
+        let hasActiveTrack = music.activePlayerName != nil || !music.title.isEmpty
+        guard isNotchAllowed && (music.playing || hasActiveTrack) else { return }
         guard let screen = NotchGeometryHelper.activeNotchScreen() else { return }
         
         let notch = NotchGeometryHelper.notchInfo(for: screen)

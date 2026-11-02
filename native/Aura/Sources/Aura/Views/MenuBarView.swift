@@ -235,8 +235,7 @@ struct MenuBarView: View {
 
                 // Закрыть
                 Button(L10n.quitAura) {
-                    WallpaperCoordinator.shared.restore()
-                    NSApp.terminate(nil)
+                    AppDelegate.quit()
                 }
                 .font(.system(size: 10))
                 .foregroundStyle(.secondary)
@@ -493,8 +492,7 @@ struct MenuBarView: View {
                 Spacer()
 
                 Button {
-                    WallpaperCoordinator.shared.restore()
-                    NSApp.terminate(nil)
+                    AppDelegate.quit()
                 } label: {
                     HStack(spacing: 4) {
                         Image(systemName: "power")

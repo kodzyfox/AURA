@@ -46,8 +46,18 @@ final class WindowCloseHandler: NSObject, ObservableObject, NSWindowDelegate {
         window.isReleasedWhenClosed = false
         window.delegate = self
 
-        // При наличии видимого окна гарантируем стандартный режим в Dock
-        NSApp.setActivationPolicy(.regular)
+        let isScrobbleMode = UserDefaults.standard.bool(forKey: "aura.isScrobbleMode")
+        if isScrobbleMode {
+            window.orderOut(nil)
+            self.isWindowVisible = false
+            self.isWindowOccluded = true
+            updateDockVisibility()
+        } else {
+            NSApp.setActivationPolicy(.regular)
+            DispatchQueue.main.async {
+                NSApp.activate(ignoringOtherApps: true)
+            }
+        }
     }
 
     private func isCandidate(_ window: NSWindow) -> Bool {
@@ -71,8 +81,7 @@ final class WindowCloseHandler: NSObject, ObservableObject, NSWindowDelegate {
             isWindowVisible = false
             return false
         case .quitApp:
-            WallpaperCoordinator.shared.restore()
-            NSApp.terminate(nil)
+            AppDelegate.quit()
             return true
         }
     }
@@ -134,7 +143,13 @@ final class WindowCloseHandler: NSObject, ObservableObject, NSWindowDelegate {
         let behavior = WindowCloseBehavior(rawValue: raw) ?? .hideToMenuBar
 
         let hideFromDock = UserDefaults.standard.bool(forKey: "aura.hideFromDock")
-        if behavior == .hideToMenuBar && hideFromDock && !isWindowVisible {
+        let isScrobbleMode = UserDefaults.standard.bool(forKey: "aura.isScrobbleMode")
+
+        // В режиме скробблинга или при скрытом главном окне (поведение "Работать в строке меню" или включено "Скрывать из Dock"):
+        // Переключаемся в режим .accessory (служба строки меню macOS).
+        // Это гарантирует, что система LaunchServices не сочтет процесс брошенным GUI-приложением
+        // без видимых окон и не принудительно завершит его через quitsupport/TAL при паузе музыки.
+        if isScrobbleMode || (behavior == .hideToMenuBar && (hideFromDock || !isWindowVisible)) {
             NSApp.setActivationPolicy(.accessory)
         } else {
             NSApp.setActivationPolicy(.regular)
@@ -159,19 +174,29 @@ struct WindowAccessor: NSViewRepresentable {
 
     func makeNSView(context: Context) -> WindowObservingView {
         let view = WindowObservingView()
-        view.onWindowAttached = callback
+        view.onWindowAttached = { window in
+            DispatchQueue.main.async {
+                self.callback(window)
+            }
+        }
         DispatchQueue.main.async {
             if let window = view.window {
-                callback(window)
+                self.callback(window)
             }
         }
         return view
     }
 
     func updateNSView(_ nsView: WindowObservingView, context: Context) {
-        nsView.onWindowAttached = callback
-        if let window = nsView.window {
-            callback(window)
+        nsView.onWindowAttached = { window in
+            DispatchQueue.main.async {
+                self.callback(window)
+            }
+        }
+        DispatchQueue.main.async {
+            if let window = nsView.window {
+                self.callback(window)
+            }
         }
     }
 }

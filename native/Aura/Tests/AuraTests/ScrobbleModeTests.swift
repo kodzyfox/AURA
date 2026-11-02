@@ -110,4 +110,34 @@ final class ScrobbleModeTests: XCTestCase {
         UserDefaults.standard.set(WindowCloseBehavior.hideToMenuBar.rawValue, forKey: "aura.windowCloseBehavior")
         XCTAssertFalse(delegate.applicationShouldTerminateAfterLastWindowClosed(NSApplication.shared))
     }
+
+    func testApplicationShouldTerminateRejectsWatchdogWhenWindowNotVisible() {
+        let delegate = AppDelegate()
+        AppDelegate.isExplicitQuitRequested = false
+        WindowCloseHandler.shared.isWindowVisible = false
+
+        let reply = delegate.applicationShouldTerminate(NSApplication.shared)
+        XCTAssertEqual(reply, .terminateCancel, "macOS background watchdog/TAL termination must be rejected to prevent killing Aura when music is paused")
+    }
+
+    func testApplicationShouldTerminateAcceptsExplicitQuit() {
+        let delegate = AppDelegate()
+        AppDelegate.isExplicitQuitRequested = true
+
+        let reply = delegate.applicationShouldTerminate(NSApplication.shared)
+        XCTAssertEqual(reply, .terminateNow, "Explicit quit requested by user must be accepted")
+        AppDelegate.isExplicitQuitRequested = false
+    }
+
+    func testWindowCloseHandlerAccessoryPolicyInScrobbleMode() {
+        let handler = WindowCloseHandler.shared
+        UserDefaults.standard.set(true, forKey: "aura.isScrobbleMode")
+        handler.updateDockVisibility()
+        XCTAssertEqual(NSApplication.shared.activationPolicy(), .accessory, "Scrobble mode must set .accessory policy to protect from LaunchServices quitsupport")
+        
+        // Reset
+        UserDefaults.standard.set(false, forKey: "aura.isScrobbleMode")
+        handler.isWindowVisible = true
+        handler.updateDockVisibility()
+    }
 }

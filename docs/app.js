@@ -14,7 +14,7 @@
       siteTitle: "Λ U R Λ — Native Ambient Music Visualizer for macOS",
       navOverview: "Overview",
       navSimulator: "Simulator",
-      navAmbilight: "✨ Ambilight",
+      navAmbilight: "Ambilight",
       navFeatures: "Features",
       navGallery: "Visualizers",
       navShortcuts: "Shortcuts",
@@ -43,17 +43,17 @@
       modePrism: "Prism",
       modeSupernova: "Supernova",
       // Ambilight Section
-      ambSpotlightTag: "✨ SIGNATURE FEATURE",
+      ambSpotlightTag: "Aura’s signature feature",
       ambSpotlightTitle: "Signature Perimeter Ambilight Edge Glow",
       ambSpotlightDesc: "Unlike traditional music players confined to a small window, AURA projects live neon light waves along all four borders of your display. Music literally breaks beyond the screen borders and bathes your entire workspace in soft cinematic glow.",
       ambBullet1: "<strong>Hardware k-means analysis:</strong> extracts 4 dominant colors of the album art in real-time and boosts their vibrancy using HSB color modeling.",
       ambBullet2: "<strong>Beat Impact synchronization:</strong> light pulses brightly on heavy kicks and downbeats, gracefully fading in sync with the rhythm.",
       ambBullet3: "<strong>External Displays & MacBook:</strong> harmoniously illuminates both the built-in laptop screen with Notch and external 4K/5K/Ultrawide monitors.",
       ambPaletteLabel: "Try glow palette presets:",
-      ambPaletteAlbum: "🎨 Album Art",
-      ambPaletteAurora: "🌌 Northern Lights",
-      ambPaletteSunset: "🌅 Neon Sunset",
-      ambPaletteRainbow: "🌈 Rainbow Spectrum",
+      ambPaletteAlbum: "Album art",
+      ambPaletteAurora: "Northern lights",
+      ambPaletteSunset: "Neon sunset",
+      ambPaletteRainbow: "Rainbow spectrum",
       ambDemoTitle: "Ambilight Edge Glow",
       ambDemoSub: "Full perimeter display glow",
       ambDemoCaption: "← Immersive musical atmosphere without washed-out glare",
@@ -75,7 +75,7 @@
       feat2Title: "Camera Notch Halo & Dynamic Island HUD",
       feat2Desc: "Hardware-accurate geometry hugging MacBook Pro & Air camera notches. Features expanding reactive audio wings and glanceable playback telemetry.",
       notchDemoBadge: " Hardware-Accurate Geometry",
-      feat3Title: "11 Generative Visualizer Shaders",
+      feat3Title: "13 Visual Effects",
       feat3Desc: "From retro-futuristic Cyber Grid and Neon Pulse to fluid cosmic nebulas and auroras. Fullscreen immersive artwork stage (⌘ + F) and generative audio atmosphere.",
       feat4Title: "Dynamic Multi-Monitor Wallpapers",
       feat4Desc: "CoreImage GPU wallpaper compositor generates cinematic blurred desktop and lock screen backgrounds matching the playing track, with clean 25% darkening mode and auto-restore.",
@@ -85,7 +85,7 @@
       feat6Desc: "Standalone Notification Center and lock screen widgets. Official Last.fm scrobbler with offline queuing and encrypted credential storage in macOS Keychain.",
       // Gallery & Visualizers
       galleryTag: "ATMOSPHERIC PRESETS",
-      galleryTitle: "11 Iconic Visualizer Modes",
+      galleryTitle: "13 Visual Effects",
       galleryDesc: "Engineered with expansive geometries and vibrant palettes that react to every beat and frequency band.",
       descNeonPulse: "Concentric neon rings with chromatic dispersion and dynamic sub-bass response.",
       descCyberGrid: "Perspective 3D horizon grid with smooth scrolling velocity and rhythm peak reactivity.",
@@ -98,6 +98,8 @@
       descOrbit: "Rotating satellite rings orbiting the central album artwork in continuous motion.",
       descVinyl: "Tactile vinyl disc or compact disc with realistic rotation and reactive light sheens.",
       descMinimal: "Clean, understated contours with subtle breathing animations and zero visual clutter.",
+      descAura: "A layered ambient glow that turns the album artwork into a soft, living light field.",
+      descCD: "A reflective compact disc with a precise rotation and subtle spectral highlights.",
       // Shortcuts
       shortcutsTag: "QUICK CONTROLS",
       shortcutsTitle: "Global Keyboard Shortcuts",
@@ -145,7 +147,7 @@
       siteTitle: "Λ U R Λ — Нативный музыкальный визуализатор для macOS",
       navOverview: "Обзор",
       navSimulator: "Симулятор",
-      navAmbilight: "✨ Ambilight",
+      navAmbilight: "Ambilight",
       navFeatures: "Возможности",
       navGallery: "Визуализаторы",
       navShortcuts: "Горячие клавиши",
@@ -174,17 +176,17 @@
       modePrism: "Призма",
       modeSupernova: "Сверхновая",
       // Ambilight Section
-      ambSpotlightTag: "✨ ГЛАВНАЯ ФИШКА AURA",
+      ambSpotlightTag: "Особенность Aura",
       ambSpotlightTitle: "Сигнатурное свечение Ambilight по бокам экрана",
       ambSpotlightDesc: "В отличие от стандартных музыкальных плееров, запертых в маленьком окне, AURA проецирует живые неоновые световые волны вдоль всех четырех границ вашего дисплея. Музыка буквально выходит за пределы экрана и заливает мягким кинематографичным светом всю рабочую зону.",
       ambBullet1: "<strong>Аппаратный k-means анализ:</strong> мгновенно считывает 4 доминантных цвета обложки альбома и усиливает их насыщенность по модели HSB.",
       ambBullet2: "<strong>Синхронизация с бочкой (Beat Impact):</strong> свет ярко вспыхивает на сильных долях и плавно угасает в такт ритму композиции.",
       ambBullet3: "<strong>Внешние мониторы и MacBook:</strong> гармонично освещает как экран ноутбука с вырезом Notch, так и внешние 4K/5K/Ultrawide дисплеи.",
       ambPaletteLabel: "Попробуйте пресеты палитры свечения:",
-      ambPaletteAlbum: "🎨 Обложка альбома",
-      ambPaletteAurora: "🌌 Северное сияние",
-      ambPaletteSunset: "🌅 Неоновый закат",
-      ambPaletteRainbow: "🌈 Радужный спектр",
+      ambPaletteAlbum: "Обложка альбома",
+      ambPaletteAurora: "Северное сияние",
+      ambPaletteSunset: "Неоновый закат",
+      ambPaletteRainbow: "Радужный спектр",
       ambDemoTitle: "Ambilight Edge Glow",
       ambDemoSub: "Свечение по всему периметру дисплея",
       ambDemoCaption: "← Полное погружение в музыку без белесых засветов",
@@ -206,7 +208,7 @@
       feat2Title: "Ореол вокруг выреза Notch и Dynamic Island HUD",
       feat2Desc: "Точная геометрия для вырезов экранов MacBook Pro и Air. Пульсирующие стерео-крылья визуализатора и компактная телеметрия прямо вокруг камеры.",
       notchDemoBadge: " Аппаратная геометрия выреза",
-      feat3Title: "11 генеративных шейдеров визуализации",
+      feat3Title: "13 визуальных эффектов",
       feat3Desc: "От футуристичной Кибер-сетки и Неонового пульса до космических туманностей и сияний. Полноэкранный кинотеатральный режим (⌘ + F) и адаптивная атмосфера.",
       feat4Title: "Динамические обои для всех мониторов",
       feat4Desc: "Композитор CoreImage генерирует кинематографичные размытые обои под тон текущего трека с режимом 25% затемнения, автоматически восстанавливая исходные обои при паузе.",
@@ -216,7 +218,7 @@
       feat6Desc: "Отдельное расширение WidgetKit для экрана блокировки и боковой панели. Официальный скробблинг Last.fm с офлайн-очередью и шифрованием в Связке ключей macOS.",
       // Gallery & Visualizers
       galleryTag: "АТМОСФЕРНЫЕ ПРЕСЕТЫ",
-      galleryTitle: "11 культовых режимов визуализации",
+      galleryTitle: "13 визуальных эффектов",
       galleryDesc: "Широкоформатная геометрия и сочные градиенты, живо реагирующие на каждую долю такта и частотный диапазон.",
       descNeonPulse: "Концентрические неоновые кольца с хроматической дисперсией и динамической реакцией на бас.",
       descCyberGrid: "Перспективная 3D-сетка горизонта с плавной скоростью прокрутки и откликом на ритмические пики.",
@@ -229,6 +231,8 @@
       descOrbit: "Вращающиеся спутниковые кольца вокруг центральной обложки альбома в непрерывном танце.",
       descVinyl: "Тактильный виниловый диск или компакт-диск с реалистичным вращением и световыми бликами.",
       descMinimal: "Чистый лаконичный контур с минималистичным дыханием без отвлекающих графических деталей.",
+      descAura: "Многослойное мягкое свечение превращает обложку альбома в живое световое поле.",
+      descCD: "Отражающий компакт-диск с плавным вращением и деликатными спектральными бликами.",
       // Shortcuts
       shortcutsTag: "БЫСТРОЕ УПРАВЛЕНИЕ",
       shortcutsTitle: "Глобальные горячие клавиши",
@@ -310,7 +314,7 @@
 
     const langBtn = document.getElementById('langToggle');
     if (langBtn) {
-      langBtn.innerHTML = `<span>🌐</span> <span>${lang.toUpperCase()}</span>`;
+      langBtn.textContent = lang.toUpperCase();
     }
 
     const vpSpan = document.querySelector('#viewportAmbilightBtn span:last-child');
@@ -898,7 +902,9 @@
         if (synthGain && audioContext) {
           synthGain.gain.setValueAtTime(isAudioMuted ? 0 : 0.08, audioContext.currentTime);
         }
-        soundBtn.innerHTML = isAudioMuted ? '🔇' : '🔊';
+        soundBtn.innerHTML = isAudioMuted
+          ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m17 9 5 6m0-6-5 6"/></svg>'
+          : '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>';
         soundBtn.title = isAudioMuted ? 'Unmute Ambient Sound' : 'Mute Ambient Sound';
       });
     }

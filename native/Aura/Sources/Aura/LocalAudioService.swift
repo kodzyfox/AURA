@@ -107,8 +107,12 @@ import AVFoundation
     func pause() {
         guard isPlaying else { return }
         seekOffset = currentTime
-        playerNode.pause()
         isPlaying = false
+        // Restart the scheduled segment at the saved frame. AVAudioPlayerNode's
+        // player-time continues across pause/resume, so retaining it while also
+        // adding seekOffset would count the pre-pause time twice.
+        playerNode.stop()
+        schedulePlayback(fromFrame: AVAudioFramePosition(seekOffset * sampleRate))
     }
     
     func stop() {

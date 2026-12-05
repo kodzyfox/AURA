@@ -41,10 +41,10 @@ xcrun swiftc -O -parse-as-library \
     Sources/AuraWidget/AuraWidget.swift \
     -o "$WIDGET_APPEX/Contents/MacOS/AuraWidget"
 
-codesign --force --sign - "$WIDGET_APPEX"
+codesign --force --sign - --entitlements Sources/AuraWidget/AuraWidget.entitlements "$WIDGET_APPEX"
 
 echo "==> Signing with ad-hoc signature and entitlements..."
-codesign --force --deep --sign - --entitlements Aura.entitlements "$APP"
+codesign --force --sign - --entitlements Aura.entitlements "$APP"
 
 echo "==> Creating branded distribution DMG (dist/Aura.dmg)..."
 STAGING="dist/dmg_staging"

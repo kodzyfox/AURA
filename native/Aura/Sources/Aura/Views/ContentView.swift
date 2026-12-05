@@ -30,7 +30,7 @@ struct ContentView: View {
                         Divider().opacity(0.3)
                         
                         ScrollView {
-                            VStack(alignment: .leading, spacing: 28) {
+                            VStack(alignment: .leading, spacing: 24) {
                                 SectionHeadingView(section: section)
                                 
                                 if let message = music.message {
@@ -49,7 +49,6 @@ struct ContentView: View {
                                 switch section {
                                 case .overview:
                                     OverviewSectionView(
-                                        section: $section,
                                         saveSheet: $saveSheet,
                                         showQueueSheet: $showQueueSheet
                                     )
@@ -73,7 +72,8 @@ struct ContentView: View {
                                 
                                 footer
                             }
-                            .padding(32)
+                            .padding(.horizontal, 28)
+                            .padding(.vertical, 24)
                         }
                     }
                     .background(Theme.background)

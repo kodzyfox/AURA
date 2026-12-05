@@ -42,7 +42,7 @@ struct SidebarView: View {
                             .aspectRatio(contentMode: .fit)
                             .frame(width: 32, height: 32)
                             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                            .shadow(color: Theme.accent.opacity(0.4), radius: 6, x: 0, y: 0)
+                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Theme.cardBorder, lineWidth: 1))
                     } else {
                         Image(systemName: "sparkles")
                             .font(.system(size: 22))
@@ -50,9 +50,9 @@ struct SidebarView: View {
                     }
                     
                     Text("Λ U R Λ")
-                        .font(.system(size: 20, weight: .heavy, design: .rounded))
-                        .tracking(4.5)
-                        .foregroundStyle(Theme.accentGradient)
+                        .font(.system(size: 20, weight: .semibold, design: .rounded))
+                        .tracking(3)
+                        .foregroundStyle(Theme.textPrimary)
                 }
                 .padding(.horizontal, 14)
                 .padding(.bottom, 10)
@@ -61,8 +61,7 @@ struct SidebarView: View {
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(L10n.yourSpace)
-                        .font(.system(size: 9, weight: .bold))
-                        .tracking(1.4)
+                        .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(Theme.textTertiary)
                         .padding(.horizontal, 14)
                         .padding(.bottom, 2)
@@ -97,8 +96,7 @@ struct SidebarView: View {
                     Divider().padding(.vertical, 8)
                     
                     Text(L10n.nowInAura)
-                        .font(.system(size: 9, weight: .bold))
-                        .tracking(1.4)
+                        .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(Theme.textTertiary)
                         .padding(.horizontal, 14)
                     
@@ -114,65 +112,6 @@ struct SidebarView: View {
                     
                     Divider().padding(.vertical, 6)
                     
-                    Toggle(isOn: $music.dynamicWallpaperEnabled) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(L10n.wallpaperFromMusic)
-                                .font(.system(size: 11, weight: .medium))
-                                .foregroundStyle(Theme.textPrimary)
-                            Text(L10n.wallpaperSub)
-                                .font(.system(size: 9))
-                                .foregroundStyle(Theme.textTertiary)
-                        }
-                    }
-                    .toggleStyle(.switch)
-                    .controlSize(.mini)
-                    .padding(.horizontal, 14)
-                    .help(L10n.current == .ru ? "Автоматически ставить обложку текущего трека на обои и экран блокировки Mac" : "Automatically set current track artwork as desktop and lock screen wallpaper")
-                    
-                    if music.dynamicWallpaperEnabled {
-                        Picker(L10n.wallpaperStyle, selection: $music.wallpaperStyle) {
-                            ForEach(WallpaperStyle.allCases) { style in
-                                Label(style.localizedName, systemImage: style.symbol).tag(style)
-                            }
-                        }
-                        .pickerStyle(.menu)
-                        .controlSize(.small)
-                        .padding(.horizontal, 14)
-                        .padding(.top, 2)
-                    }
-                    
-                    Divider().padding(.vertical, 8)
-                    
-                    // Заставка на весь экран
-                    Button {
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
-                            music.toggleCoverMode()
-                        }
-                    } label: {
-                        Label(L10n.screensaverMode, systemImage: "sparkles.tv")
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(Theme.textSecondary)
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.horizontal, 14)
-                    .padding(.top, 2)
-                    .help(L10n.current == .ru ? "Полноэкранный плеер в стиле Lock Screen (Control+Command+F)" : "Fullscreen Lock Screen style player (Control+Command+F)")
-                    
-                    // Переход в мини-плеер из сайдбара
-                    Button {
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
-                            music.toggleMiniPlayer()
-                        }
-                    } label: {
-                        Label(L10n.miniPlayer, systemImage: "pip")
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(Theme.textSecondary)
-                    }
-                    .buttonStyle(.plain)
-                    .padding(.horizontal, 14)
-                    .padding(.bottom, 4)
-                    .help(L10n.current == .ru ? "Компактный режим Always on Top (Cmd+Shift+M)" : "Compact Always on Top mode (Cmd+Shift+M)")
-                    
                     Divider().padding(.vertical, 8)
                     
                     HStack(spacing: 8) {
@@ -187,7 +126,7 @@ struct SidebarView: View {
                 }
             }
         }
-        .frame(width: 260)
+        .frame(width: 272)
         .frame(maxHeight: .infinity, alignment: .top)
         .background(Theme.sidebarBackground)
     }

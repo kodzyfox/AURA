@@ -23,7 +23,6 @@ enum OverviewSettingsTab: Int, CaseIterable, Identifiable {
 
 struct OverviewSectionView: View {
     @EnvironmentObject var music: MusicController
-    @Binding var section: NavigationSection
     @Binding var saveSheet: Bool
     @Binding var showQueueSheet: Bool
     
@@ -48,76 +47,10 @@ struct OverviewSectionView: View {
                                 .fill(music.playing ? Theme.green : Theme.textTertiary)
                                 .frame(width: 5, height: 5)
                         }
-                        
-                        Spacer()
-                        
-                        // Селектор стиля обоев для предпросмотра (Постер / На весь экран / Минимализм)
-                        HStack(spacing: 4) {
-                            ForEach(WallpaperStyle.allCases) { style in
-                                Button {
-                                    withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                                        music.wallpaperStyle = style
-                                    }
-                                } label: {
-                                    HStack(spacing: 4) {
-                                        Image(systemName: style.symbol)
-                                            .font(.system(size: 9))
-                                        Text(style.localizedName)
-                                            .font(.system(size: 9.5, weight: music.wallpaperStyle == style ? .bold : .medium))
-                                    }
-                                    .padding(.horizontal, 7)
-                                    .padding(.vertical, 4)
-                                    .background(
-                                        music.wallpaperStyle == style ? Theme.accent.opacity(0.2) : Color.white.opacity(0.04),
-                                        in: RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                    )
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                            .strokeBorder(music.wallpaperStyle == style ? Theme.accent.opacity(0.6) : Color.white.opacity(0.06), lineWidth: 0.8)
-                                    )
-                                    .foregroundStyle(music.wallpaperStyle == style ? Theme.textPrimary : Theme.textSecondary)
-                                }
-                                .buttonStyle(.plain)
-                                .help(style.localizedName)
-                            }
-                        }
-                        
-                        Spacer()
-                        
-                        // Быстрое меню выбора анимации/пульсации обложки
-                        Menu {
-                            ForEach(CoverAnimation.allCases) { anim in
-                                Button {
-                                    withAnimation {
-                                        music.settings.coverAnimation = anim
-                                    }
-                                } label: {
-                                    Label(anim.localizedName, systemImage: anim.symbol)
-                                }
-                            }
-                        } label: {
-                            HStack(spacing: 4) {
-                                Image(systemName: music.settings.coverAnimation.symbol)
-                                    .font(.system(size: 9))
-                                    .foregroundStyle(music.settings.coverAnimation == .none ? Theme.textTertiary : Theme.accent)
-                                Text(music.settings.coverAnimation.localizedName)
-                                    .font(.system(size: 9.5, weight: .medium))
-                                    .foregroundStyle(music.settings.coverAnimation == .none ? Theme.textTertiary : Theme.textPrimary)
-                                Image(systemName: "chevron.up.chevron.down")
-                                    .font(.system(size: 7))
-                                    .foregroundStyle(Theme.textTertiary)
-                            }
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 4)
-                            .background(Color.white.opacity(0.04), in: RoundedRectangle(cornerRadius: 6))
-                            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Color.white.opacity(0.06), lineWidth: 0.8))
-                        }
-                        .menuStyle(.borderlessButton)
-                        .help(L10n.coverAnimationTitle)
                     }
                     
                     AtmosphereView()
-                        .frame(height: 320)
+                        .frame(height: 360)
                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                         .overlay(
                             RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -129,66 +62,21 @@ struct OverviewSectionView: View {
                     // Блок выбора настроений (эффектов) прямо под плеером без пустого зазора
                     effectLibrary
                     
-                    HStack {
-                        Label(
-                            music.activePlayerName != nil ? "\(L10n.playingNow): \(music.activePlayerName!)" : L10n.waitingForMusic,
-                            systemImage: "headphones"
-                        )
-                        Spacer()
-                        Button {
-                            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
-                                music.toggleScrobbleMode()
-                            }
-                        } label: {
-                            Label(L10n.scrobbleMode, systemImage: "leaf.fill")
-                        }
-                        .buttonStyle(.plain)
-                        .padding(.trailing, 8)
-
-                        Button {
-                            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
-                                music.toggleCoverMode()
-                            }
-                        } label: {
-                            Label(L10n.screensaverMode, systemImage: "sparkles.tv")
-                        }
-                        .buttonStyle(.plain)
-                    }
+                    Label(
+                        music.activePlayerName != nil ? "\(L10n.playingNow): \(music.activePlayerName!)" : L10n.waitingForMusic,
+                        systemImage: "headphones"
+                    )
                     .font(.system(size: 11))
                     .foregroundStyle(Theme.textSecondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, 4)
                 }
                 .frame(maxWidth: .infinity)
                 
                 // Правая колонка: точные настройки
                 customization
-                    .frame(width: 300)
+                    .frame(width: 320)
             }
-            
-            // Баннер перехода в источники
-            Button {
-                section = .sources
-            } label: {
-                HStack(spacing: 16) {
-                    Image(systemName: "waveform")
-                        .font(.title2)
-                        .foregroundStyle(Theme.green)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(L10n.bannerTitle)
-                            .font(.system(size: 13, weight: .semibold))
-                        Text(L10n.bannerSub)
-                            .font(.system(size: 11))
-                            .foregroundStyle(Theme.textSecondary)
-                    }
-                    Spacer()
-                    Image(systemName: "arrow.right")
-                        .foregroundStyle(Theme.textSecondary)
-                }
-                .padding(18)
-                .background(Theme.green.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
-                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.green.opacity(0.15)))
-            }
-            .buttonStyle(.plain)
         }
     }
 
@@ -198,9 +86,9 @@ struct OverviewSectionView: View {
             playerHeader
             playerProgressBar
         }
-        .padding(14)
-        .background(Theme.cardBackground, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Theme.cardBorder))
+        .padding(16)
+        .background(Theme.cardBackground, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Theme.cardBorder))
     }
 
     private var playerHeader: some View {
@@ -211,13 +99,13 @@ struct OverviewSectionView: View {
             
             VStack(alignment: .leading, spacing: 3) {
                 Text(music.title)
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(1)
 
                 HStack(spacing: 6) {
                     Text(music.artist)
-                        .font(.system(size: 10, weight: .medium))
+                        .font(.system(size: 12, weight: .regular))
                         .foregroundStyle(Theme.textSecondary)
                         .lineLimit(1)
 
@@ -244,7 +132,7 @@ struct OverviewSectionView: View {
                 Image(systemName: mode.icon)
                     .font(.system(size: 8))
                 Text(mode.badgeTitle)
-                    .font(.system(size: 8, weight: .bold))
+                    .font(.system(size: 9, weight: .semibold))
             }
             .foregroundStyle(mode.color)
             .padding(.horizontal, 5)
@@ -491,40 +379,6 @@ struct OverviewSectionView: View {
                 
                 if settingsTab == .glow {
                     // === ВКЛАДКА 1: СВЕЧЕНИЕ И ЭФФЕКТЫ ===
-                    // Выбор режима свечения
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(L10n.glowMode)
-                            .font(.system(size: 9, weight: .bold))
-                            .tracking(1.4)
-                            .foregroundStyle(Theme.textTertiary)
-                        
-                        Menu {
-                            ForEach(Effect.allCases) { eff in
-                                Button {
-                                    withAnimation { music.settings.effect = eff }
-                                } label: {
-                                    Label(eff.localizedName, systemImage: eff.symbol)
-                                }
-                            }
-                        } label: {
-                            HStack {
-                                Image(systemName: music.settings.effect.symbol)
-                                    .foregroundStyle(Theme.accent)
-                                Text(music.settings.effect.localizedName)
-                                    .font(.system(size: 12, weight: .semibold))
-                                Spacer()
-                                Image(systemName: "chevron.up.chevron.down")
-                                    .font(.system(size: 10, weight: .bold))
-                                    .foregroundStyle(Theme.textTertiary)
-                            }
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 7)
-                            .background(Theme.background.opacity(0.6), in: RoundedRectangle(cornerRadius: 8))
-                            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.accent.opacity(0.35)))
-                        }
-                        .menuStyle(.borderlessButton)
-                    }
-                    
                     VStack(spacing: 5) {
                         HStack {
                             Text(L10n.current == .ru ? "Интенсивность" : "Intensity")
@@ -1008,7 +862,22 @@ struct OverviewSectionView: View {
                             .font(.system(size: 9, weight: .bold))
                             .tracking(1.2)
                             .foregroundStyle(Theme.textTertiary)
-                        
+
+                        Toggle(L10n.wallpaperFromMusic, isOn: $music.dynamicWallpaperEnabled)
+                            .toggleStyle(.switch)
+                            .controlSize(.mini)
+                            .help(L10n.current == .ru ? "Автоматически устанавливать обложку текущего трека как обои" : "Automatically use current track artwork as wallpaper")
+
+                        if music.dynamicWallpaperEnabled {
+                            Picker(L10n.wallpaperStyle, selection: $music.wallpaperStyle) {
+                                ForEach(WallpaperStyle.allCases) { style in
+                                    Label(style.localizedName, systemImage: style.symbol).tag(style)
+                                }
+                            }
+                            .pickerStyle(.menu)
+                            .controlSize(.small)
+                        }
+
                         Toggle(L10n.playerOnLockscreen, isOn: $music.settings.showPlayerOnLockScreen)
                             .toggleStyle(.switch)
                             .controlSize(.mini)
@@ -1025,63 +894,7 @@ struct OverviewSectionView: View {
                             .help(L10n.current == .ru ? "Анимированная обложка на рабочем столе" : "Animated desktop cover")
                     }
                     
-                    // Выбор стиля пульсации обложки
-                    if music.settings.animatedDesktopCover {
-                        VStack(alignment: .leading, spacing: 6) {
-                            HStack(alignment: .firstTextBaseline) {
-                                Text(L10n.coverAnimationTitle)
-                                    .font(.system(size: 10, weight: .medium))
-                                    .foregroundStyle(Theme.textSecondary)
-                                    .layoutPriority(1)
-                                Spacer()
-                                Text(music.settings.coverAnimation.localizedName)
-                                    .font(.system(size: 9.5, weight: .semibold))
-                                    .foregroundStyle(Theme.accent)
-                            }
-                            
-                            LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6)], spacing: 6) {
-                                ForEach(CoverAnimation.allCases) { anim in
-                                    Button {
-                                        withAnimation(.easeInOut(duration: 0.18)) {
-                                            music.settings.coverAnimation = anim
-                                        }
-                                    } label: {
-                                        HStack(spacing: 5) {
-                                            Image(systemName: anim.symbol)
-                                                .font(.system(size: 9.5))
-                                                .foregroundStyle(music.settings.coverAnimation == anim ? Theme.accent : Theme.textSecondary)
-                                            Text(anim.localizedName)
-                                                .font(.system(size: 9, weight: music.settings.coverAnimation == anim ? .bold : .regular))
-                                                .lineLimit(1)
-                                                .minimumScaleFactor(0.85)
-                                                .foregroundStyle(music.settings.coverAnimation == anim ? Theme.textPrimary : Theme.textTertiary)
-                                        }
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        .padding(.vertical, 6)
-                                        .padding(.horizontal, 7)
-                                        .background(
-                                            music.settings.coverAnimation == anim ? Theme.accent.opacity(0.14) : Color.white.opacity(0.04),
-                                            in: RoundedRectangle(cornerRadius: 6)
-                                        )
-                                        .overlay(
-                                            RoundedRectangle(cornerRadius: 6)
-                                                .strokeBorder(music.settings.coverAnimation == anim ? Theme.accent.opacity(0.4) : Color.white.opacity(0.06), lineWidth: 0.8)
-                                        )
-                                    }
-                                    .buttonStyle(.plain)
-                                    .help(anim.localizedDescription)
-                                }
-                            }
-                            
-                            Text(music.settings.coverAnimation.localizedDescription)
-                                .font(.system(size: 9))
-                                .foregroundStyle(Theme.textTertiary)
-                                .lineLimit(2)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .padding(.top, 1)
-                        }
-                        .padding(.vertical, 2)
-                    }
+
                 }
                 
                 Divider()

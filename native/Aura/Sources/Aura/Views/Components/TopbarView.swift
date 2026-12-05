@@ -68,8 +68,7 @@ struct TopbarView: View {
             }
             
             Text(L10n.companionBadge)
-                .font(.system(size: 9, weight: .bold))
-                .tracking(1.6)
+                .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(Theme.textTertiary)
                 .padding(.leading, 8)
         }
@@ -97,12 +96,11 @@ struct SectionHeadingView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(L10n.headingKicker)
-                .font(.system(size: 9, weight: .bold))
-                .tracking(2)
+                .font(.system(size: 11, weight: .medium))
                 .foregroundStyle(Theme.accent)
             
             Text(headingTitle)
-                .font(.system(size: 28, weight: .bold, design: .rounded))
+                .font(.system(size: 28, weight: .semibold, design: .rounded))
                 .foregroundStyle(Theme.textPrimary)
             
             Text(L10n.headingSubtitle)

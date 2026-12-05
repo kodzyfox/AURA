@@ -21,7 +21,9 @@ import Foundation
         guard !title.isEmpty && !artist.isEmpty else { return }
         let currentId = trackId ?? "\(title)-\(artist)"
         
-        hasScrobbledCurrentTrack = (currentId == lastScrobbledTrackId)
+        // Each call represents a new playback session. A stable track ID may be
+        // replayed later and must not suppress that session's scrobble.
+        hasScrobbledCurrentTrack = false
         
         if nowPlayingUpdatedForTrackId != currentId {
             nowPlayingUpdatedForTrackId = currentId

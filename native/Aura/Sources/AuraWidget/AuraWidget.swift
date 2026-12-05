@@ -49,8 +49,10 @@ struct AuraTimelineProvider: TimelineProvider {
     
     private func loadCurrentEntry() -> AuraWidgetEntry {
         let fileManager = FileManager.default
-        let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Aura", isDirectory: true)
+        guard let sharedContainer = fileManager.containerURL(forSecurityApplicationGroupIdentifier: "group.studio.aura.mac") else {
+            return AuraWidgetEntry(date: Date(), data: AuraWidgetData(), artwork: nil)
+        }
+        let appSupport = sharedContainer.appendingPathComponent("Aura", isDirectory: true)
         
         var data = AuraWidgetData()
         let jsonURL = appSupport.appendingPathComponent("widget_state.json")

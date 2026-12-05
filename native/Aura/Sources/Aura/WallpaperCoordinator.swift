@@ -87,6 +87,8 @@ import SwiftUI
 
     func restore() {
         debounceTask?.cancel()
+        debounceTask = nil
+        lastUpdateParams = nil
         WallpaperManager.shared.restoreOriginalWallpaper()
     }
 

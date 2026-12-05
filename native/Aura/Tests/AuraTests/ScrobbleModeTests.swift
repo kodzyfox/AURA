@@ -4,6 +4,18 @@ import XCTest
 @MainActor
 final class ScrobbleModeTests: XCTestCase {
     
+    func testReplayedTrackStartsFreshScrobbleSession() {
+        let coordinator = ScrobblingCoordinator.shared
+        let trackID = "replay-test-\(UUID().uuidString)"
+
+        coordinator.onNewTrackStarted(title: "Replay", artist: "Aura Tests", duration: 120, trackId: trackID)
+        coordinator.handleTrackProgress(title: "Replay", artist: "Aura Tests", duration: 120, position: 60, isPlaying: true, trackId: trackID)
+        XCTAssertTrue(coordinator.hasScrobbledCurrentTrack)
+
+        coordinator.onNewTrackStarted(title: "Replay", artist: "Aura Tests", duration: 120, trackId: trackID)
+        XCTAssertFalse(coordinator.hasScrobbledCurrentTrack)
+    }
+
     func testScrobblingCoordinatorThresholds() {
         let coordinator = ScrobblingCoordinator.shared
         

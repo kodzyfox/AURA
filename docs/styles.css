@@ -1581,6 +1581,215 @@ body {
   color: var(--text-dim);
 }
 
+/* Aura release refresh: quieter controls and a clearer hero */
+.btn-secondary {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-highlight);
+}
+
+.btn-lang {
+  min-width: 48px;
+  justify-content: center;
+}
+
+.hero-section {
+  padding-top: 48px;
+}
+
+.hero-badge-wrap {
+  margin-bottom: 20px;
+}
+
+.hero-pill {
+  font-size: 0.82rem;
+}
+
+.hero-title {
+  max-width: 940px;
+  margin: 0 auto 16px;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.08;
+}
+
+.hero-subtitle {
+  max-width: 640px;
+  margin-bottom: 24px;
+  font-size: clamp(1rem, 1.7vw, 1.15rem);
+}
+
+.hero-section::before,
+.hero-section::after {
+  content: none !important;
+  display: none !important;
+}
+
+.hero-cta-group {
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.hero-cta-group .btn-large {
+  min-height: 48px;
+  padding: 12px 20px;
+  font-size: 0.96rem;
+}
+
+@media (min-width: 769px) {
+  .hero-cta-group .btn-primary {
+    min-width: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .outer-glow-wing,
+  .outer-glow-top,
+  .outer-glow-desk,
+  .viewport-ambilight {
+    display: none !important;
+  }
+
+  .macbook-edge-glow,
+  #viewportAmbilightBtn {
+    display: none !important;
+  }
+
+  .ambilight-edge {
+    filter: none;
+    opacity: 0.48;
+    animation: none;
+  }
+
+  .ambilight-spotlight-box {
+    background: #151619;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+  }
+
+  .ambilight-spotlight-box::before {
+    display: none;
+  }
+
+  .bg-ambient,
+  .ambient-orb {
+    display: none !important;
+  }
+
+  body {
+    background: #0b0c0f !important;
+  }
+
+  .header-inner {
+    height: 64px;
+    gap: 12px;
+  }
+
+  .logo-group {
+    gap: 10px;
+  }
+
+  .logo-text {
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+  }
+
+  .version-pill {
+    margin-left: 0;
+    font-size: 0.68rem;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .header-actions .btn-github {
+    display: none;
+  }
+
+  .header-actions > .btn-primary {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .header-actions > .btn-primary svg {
+    display: none;
+  }
+
+  .hero-section {
+    padding: 36px 0 40px;
+    background: #0b0c0f !important;
+  }
+
+  .hero-section::before,
+  .hero-section::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .hero-pill {
+    max-width: 100%;
+    padding: 8px 12px;
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  .hero-title {
+    max-width: 540px;
+    font-size: clamp(1.45rem, 4.8vw, 1.85rem);
+    line-height: 1.12;
+  }
+
+  .hero-title br {
+    display: none;
+  }
+
+  .hero-subtitle {
+    max-width: 540px;
+    margin-bottom: 20px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .hero-cta-group {
+    flex-direction: row;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .hero-cta-group .btn-large {
+    width: auto;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+  }
+
+  .hero-cta-group .btn-secondary {
+    display: none;
+  }
+
+  .simulator-container {
+    width: calc(100% + 16px);
+    margin-left: -8px;
+  }
+
+  .macbook-frame {
+    padding: 8px 8px 14px;
+    border-radius: 14px 14px 4px 4px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-title {
+    font-size: 1.45rem;
+  }
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */
